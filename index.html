@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>와이파이 사진</title>
+<meta name="theme-color" content="#f4f7f5">
+<meta name="apple-mobile-web-app-title" content="와이파이 사진">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f5;color:#17231e;font:17px/1.5 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:480px;margin:auto;padding:28px 20px calc(32px + env(safe-area-inset-bottom))}
+h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+#status{margin:0 0 20px;color:#55655d;min-height:3em}
+[hidden]{display:none!important}
+.btn{display:block;width:100%;min-height:54px;margin-top:8px;padding:13px 16px;border:1px solid #b9cbc2;border-radius:12px;background:#fff;color:#0b6e4f;font:inherit;font-weight:600;text-align:center;cursor:pointer}
+.primary{background:#0b6e4f;border-color:#0b6e4f;color:#fff}
+.btn:active{opacity:.75}
+.btn:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #7cc4a8;outline-offset:2px}
+.file{position:absolute;width:1px;height:1px;opacity:0}
+#preview{display:block;max-width:100%;max-height:280px;margin:20px auto 0;border-radius:8px}
+form label{display:block;margin-top:16px;color:#55655d;font-size:15px}
+form input{display:block;width:100%;margin-top:4px;padding:12px;border:1px solid #9fb3a9;border-radius:10px;background:#fff;color:#17231e;font-size:20px}
+#password{font-family:ui-monospace,Menlo,Consolas,monospace}
+#warning{margin:8px 0 0;color:#8a4b00;font-size:15px}
+form .btn{margin-top:16px}
+#join{margin-top:28px;text-align:center}
+#join img{width:240px;height:240px;background:#fff;border-radius:8px}
+#join p{margin:8px 0 0;text-align:left}
+</style>
+</head>
+<body>
+<main>
+  <h1>와이파이 사진</h1>
+  <p id="status" role="status">와이파이 이름과 비밀번호가 적힌 안내문이나 QR 코드를 찍어 주세요.</p>
+  <label class="btn primary">사진 찍기<input class="file" type="file" accept="image/*" capture="environment"></label>
+  <label class="btn">앨범에서 고르기<input class="file" type="file" accept="image/*"></label>
+  <img id="preview" alt="고른 사진" hidden>
+  <form id="form" hidden>
+    <label>와이파이 이름<input id="ssid" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <label>비밀번호<input id="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <p id="warning" hidden>숫자 0과 영문 O, 숫자 1과 영문 l·I는 헷갈리기 쉬워요. 사진과 비교해 주세요.</p>
+    <button class="btn primary" id="copy" type="button">비밀번호 복사</button>
+    <section id="join" hidden>
+      <img id="qr" alt="와이파이 연결용 QR 코드">
+      <p>QR 코드를 길게 눌러 네트워크 연결 메뉴가 나오면 선택하세요. 메뉴가 없으면 비밀번호를 복사한 뒤 설정 &gt; Wi-Fi에서 붙여 넣으세요.</p>
+    </section>
+  </form>
+</main>
+<script src="vendor/tesseract.min.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
