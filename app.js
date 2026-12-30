@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
 const say = t => { $('status').textContent = t; };
+const step = n => { $('steps').dataset.step = n; }; // 1 사진, 2 확인, 3 연결, error 못 읽음
 let seq = 0, workerPromise, current = {};
 
 function getWorker() {
@@ -27,6 +28,7 @@ async function analyze(file) {
   const mine = ++seq;
   $('form').hidden = true;
   say('사진을 읽는 중이에요…');
+  step(2);
   const img = $('preview');
   if (img.src) URL.revokeObjectURL(img.src);
   img.src = URL.createObjectURL(file);
@@ -34,7 +36,7 @@ async function analyze(file) {
   try {
     await img.decode();
   } catch {
-    if (mine === seq) { img.hidden = true; say('이 사진을 열 수 없어요. 다른 사진을 골라 주세요.'); }
+    if (mine === seq) { img.hidden = true; step('error'); say('이 사진을 열 수 없어요. 다른 사진을 골라 주세요.'); }
     return;
   }
   try {
@@ -49,7 +51,7 @@ async function analyze(file) {
     show(WifiParser.parse(WifiParser.toRows(lines)));
   } catch (e) {
     console.error(e);
-    if (mine === seq) say('글자를 읽지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.');
+    if (mine === seq) step('error'), say('글자를 읽지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.');
   }
 }
 
@@ -58,6 +60,7 @@ function show(r) {
   $('ssid').value = r.ssid;
   $('password').value = r.password;
   $('form').hidden = false;
+  if (!r.ssid && !r.password) step('error');
   refresh();
   const pw = r.open || r.password;
   say(r.fromQr ? 'QR 코드에서 와이파이 정보를 찾았어요.'
@@ -74,6 +77,7 @@ function refresh() {
   const ready = ssid && (pw ? pw.length >= 8 : current.open);
   $('join').hidden = !ready;
   if (!ready) return;
+  step(3);
   const same = current.fromQr && ssid === current.ssid && pw === current.password;
   qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
   const q = qrcode(0, 'M');
